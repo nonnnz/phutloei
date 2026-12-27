@@ -13,7 +13,7 @@ dependencies = [
   "pythainlp>=5.0",
   "ctranslate2>=4.5",
   "sentencepiece>=0.2.3 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
-  "sentencepiece==0.2.2 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "sentencepiece==0.2.3 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "silero-vad==6.3",
   "certifi",
 ]
