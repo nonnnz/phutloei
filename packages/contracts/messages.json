@@ -9,6 +9,7 @@
     {"type": "stop", "session": "s-1"},
     {"type": "cancel", "session": "s-1"},
     {"type": "translate", "id": 4, "phrases": ["สวัสดี"], "model": "opus-mt-th-en"},
+    {"type": "enhance", "id": 13, "text": "สวัสดี", "remote": {"base_url": "http://localhost:11434/v1", "model": "llama", "api_key": null, "allow_remote": false}},
     {"type": "models.list", "id": 5},
     {"type": "models.download", "id": 6, "model": "opus-mt-th-en"},
     {"type": "models.cancel", "id": 7, "model": "opus-mt-th-en"},
@@ -17,6 +18,7 @@
     {"type": "models.import", "id": 10, "path": "/models"},
     {"type": "diagnostics", "id": 11},
     {"type": "unload", "id": 12},
+    {"type": "selftest", "id": 14},
     {"type": "shutdown"}
   ],
   "from_worker": [

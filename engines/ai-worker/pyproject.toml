@@ -6,11 +6,14 @@ requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 dependencies = [
   "numpy>=2.0",
-  "onnxruntime>=1.20",
+  # Intel Macs: the last releases with x86_64 wheels.
+  "onnxruntime>=1.24 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "onnxruntime==1.23.2 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "pythaiasr==2.6.2",
   "pythainlp>=5.0",
   "ctranslate2>=4.5",
-  "sentencepiece>=0.2",
+  "sentencepiece>=0.2.3 ; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "sentencepiece==0.2.2 ; sys_platform == 'darwin' and platform_machine == 'x86_64'",
   "silero-vad==6.3",
   "certifi",
 ]
@@ -30,6 +33,12 @@ packages = ["src/phutloei_worker"]
 
 # silero-vad is used only for its MIT-licensed ONNX weights; PyTorch is never imported.
 [tool.uv]
+environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "sys_platform == 'win32' and platform_machine == 'AMD64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
 override-dependencies = [
   "torch ; sys_platform == 'never'",
   "torchaudio ; sys_platform == 'never'",
@@ -53,4 +62,5 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not model'"
 markers = ["model: needs downloaded model weights"]

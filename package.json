@@ -1,0 +1,13 @@
+{
+  "name": "phutloei-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "pnpm --filter desktop tauri dev",
+    "assets": "pnpm --filter desktop assets",
+    "check": "pnpm --filter desktop check",
+    "version:set": "python3 scripts/version.py"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

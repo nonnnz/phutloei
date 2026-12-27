@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-thai/400.css";
+@import "@fontsource/ibm-plex-sans-thai/500.css";
+
+/* Design tokens. See memories/DESIGN_SYSTEM.md. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font);
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+:root {
+  --font: "IBM Plex Sans Thai", system-ui, sans-serif;
+  --surface: #f7f6f2;
+  --raised: #ffffff;
+  --ink: #17211e;
+  --muted: #5d6864;
+  --line: #dcdcd4;
+  --accent: #3f7d6e;
+  --on-accent: #ffffff;
+  --danger: #c23d24;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.14);
+  --fast: 120ms;
+  --slow: 200ms;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --surface: #161b1a;
+  --raised: #1f2625;
+  --ink: #ecefec;
+  --muted: #9aa6a2;
+  --line: #323b39;
+  --danger: #ef6a50;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 13.5px;
+  line-height: 1.5;
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+body[data-window="settings"],
+body[data-window="panel"] {
+  background: var(--surface);
+}
+body[data-window="overlay"],
+body[data-window="menu"] {
+  background: transparent;
+  overflow: hidden;
+}
+textarea,
+input {
+  user-select: text;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+.appear {
+  animation: appear var(--slow) ease-out;
+}
+.settle {
+  animation: settle var(--slow) ease-out;
+}
+.breathe {
+  animation: breathe 1s ease-in-out infinite;
+}
+.unfold {
+  animation: unfold var(--fast) ease-out;
+}
+[data-motion="reduced"] * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

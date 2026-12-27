@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import importlib
 import logging
 import os
 import queue
@@ -21,7 +22,7 @@ from .models import Cancelled, ModelStore
 from .protocol import Message, ProtocolError, Writer, read_messages
 from .providers import ASRProvider, create_provider
 from .text import TextConfig, TextPipeline
-from .translate import ENHANCE_PROMPT, TRANSLATE_PROMPT, LocalTranslator, chat
+from .translate import ENHANCE_PROMPT, TRANSLATE_PROMPT, LocalTranslator, chat, tls_context
 from .vad import SileroVAD
 
 log = logging.getLogger("phutloei")
@@ -59,6 +60,7 @@ class Worker:
             "models.list": lambda m: {"models": self.store.describe()},
             "models.remove": self.remove_model,
             "diagnostics": lambda m: self.diagnostics(),
+            "selftest": lambda m: self.selftest(),
         }
         # These may take long, so they never run on the inference loop.
         self.jobs: dict[str, Callable[[Message], Any]] = {
@@ -278,6 +280,20 @@ class Worker:
             "loaded": self.loaded[0] if self.loaded else None,
             "threads": self.loaded[1] if self.loaded else default_threads(),
         }
+
+    def selftest(self) -> dict[str, Any]:
+        """Import every native runtime, to catch files missing from a packaged build."""
+        import ctranslate2
+        import numpy as np
+        import sentencepiece
+
+        for module in ("paxa_poopeyasr", "visai_openspeech", "typhoon_edge", "lomasub"):
+            importlib.import_module(f"pythaiasr.{module}")
+        SileroVAD()(np.zeros(512, dtype=np.float32))
+        tls_context()
+        everything = TextConfig(spelling=True, numbers=True, fillers=True, punctuation=False)
+        TextPipeline(everything, {"โพสเกรส": "PostgreSQL"})("เอ่อ สองร้อยบาท ประเทษไทย โพสเกรส")
+        return {"ctranslate2": ctranslate2.__version__, "sentencepiece": sentencepiece.__version__}
 
 
 def main() -> None:
