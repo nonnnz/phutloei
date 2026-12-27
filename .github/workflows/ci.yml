@@ -64,6 +64,32 @@ jobs:
           cargo install cargo-audit --locked
           cargo audit --file apps/desktop/src-tauri/Cargo.lock
 
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows-x64 }
+          - { os: macos-15, name: macos-arm64 }
+          - { os: macos-15-intel, name: macos-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with: { workspaces: apps/desktop/src-tauri }
+      - name: Stand-ins for files that only the bundle needs
+        shell: bash
+        run: mkdir -p apps/desktop/dist apps/desktop/src-tauri/worker && touch apps/desktop/src-tauri/worker/none
+      - name: Rust checks
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --lib --locked
+
   build:
     strategy:
       fail-fast: false
@@ -81,7 +107,7 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with: { workspaces: apps/desktop/src-tauri }
       - name: Build and self-test the worker
@@ -89,13 +115,6 @@ jobs:
         env: { PYTHONUTF8: "1" }
         shell: bash
       - run: pnpm --filter desktop build
-      - name: Rust checks
-        working-directory: apps/desktop/src-tauri
-        shell: bash
-        run: |
-          cargo fmt --check
-          cargo clippy --all-targets --locked -- -D warnings
-          cargo test --lib --locked
       - name: Unsigned development build
         run: pnpm --filter desktop tauri build --bundles ${{ runner.os == 'Windows' && 'nsis' || 'app' }} -- --locked
       - name: Install, start and uninstall
