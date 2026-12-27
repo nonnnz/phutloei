@@ -54,7 +54,7 @@ For a computer without internet, copy an installed model folder from another mac
 
 Remove the app the usual way. Models, settings and history stay in this folder, which you can delete:
 
-- Windows: `%LOCALAPPDATA%\app.phutloei.desktop` and `%APPDATA%\app.phutloei.desktop`
+- Windows: `%LOCALAPPDATA%\app.phutloei.desktop`
 - macOS: `~/Library/Application Support/app.phutloei.desktop`
 
 An API key saved in Settings is in the system keychain. Remove it first with **Settings, Privacy, Delete

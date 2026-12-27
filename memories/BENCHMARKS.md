@@ -41,3 +41,9 @@ OPUS-MT: 52 to 103 ms per sentence.
 ## Size
 
 Packaged worker: 155 MB on disk.
+Packaged app: 158 MB installed, 52 MB disk image, Apple Silicon.
+
+## Idle
+
+Debug build, VISAI CTC loaded: the app and worker together used 0.03 s of processor time in 30 s. Memory was
+90 MB for the app and 461 MB for the worker, which is freed after 15 minutes without dictation.

@@ -2,6 +2,7 @@
 //!
 //! Coordinates are the native global space: points on macOS, physical pixels on Windows.
 
+use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 #[cfg(target_os = "macos")]
@@ -51,24 +52,61 @@ pub fn type_text(target: &Target, text: &str) -> Result<(), InsertError> {
 pub fn paste_text(target: &Target, text: &str) -> Result<(), InsertError> {
     preflight(target)?;
     let mut clipboard = arboard::Clipboard::new().map_err(|_| InsertError::FocusChanged)?;
-    let previous = clipboard.get_text().ok();
-    let image = if previous.is_none() { clipboard.get_image().ok() } else { None };
+    let turn = {
+        let mut saved = SAVED.lock().unwrap_or_else(PoisonError::into_inner);
+        // While a restore is pending the clipboard holds our own text, not the user's.
+        if saved.content.is_none() {
+            saved.content = Some(match clipboard.get_text() {
+                Ok(text) => Content::Text(text),
+                Err(_) => clipboard.get_image().map_or(Content::Other, Content::Image),
+            });
+        }
+        saved.turn += 1;
+        saved.turn
+    };
+    let ours = text.to_owned();
+    std::thread::spawn(move || restore(turn, &ours));
     clipboard.set_text(text).map_err(|_| InsertError::FocusChanged)?;
     platform::send_paste().map_err(|_| InsertError::Interrupted)?;
-    let ours = text.to_owned();
-    std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_millis(600));
-        let Ok(mut clipboard) = arboard::Clipboard::new() else { return };
-        if clipboard.get_text().ok().as_deref() != Some(&ours) {
-            return;
-        }
-        let _ = match (previous, image) {
-            (Some(text), _) => clipboard.set_text(text),
-            (None, Some(image)) => clipboard.set_image(image),
-            (None, None) => Ok(()),
-        };
-    });
+    // The app reads the clipboard after this returns; the next phrase must not replace it yet.
+    std::thread::sleep(PASTE_SETTLE);
     Ok(())
+}
+
+const PASTE_SETTLE: Duration = Duration::from_millis(200);
+const RESTORE_AFTER: Duration = Duration::from_millis(800);
+
+enum Content {
+    Text(String),
+    Image(arboard::ImageData<'static>),
+    Other,
+}
+
+struct Saved {
+    turn: u64,
+    content: Option<Content>,
+}
+
+static SAVED: Mutex<Saved> = Mutex::new(Saved { turn: 0, content: None });
+
+/// Puts the user's clipboard back once pasting has been quiet for a moment.
+fn restore(turn: u64, ours: &str) {
+    std::thread::sleep(RESTORE_AFTER);
+    let mut saved = SAVED.lock().unwrap_or_else(PoisonError::into_inner);
+    if saved.turn != turn {
+        return;
+    }
+    let content = saved.content.take();
+    let Ok(mut clipboard) = arboard::Clipboard::new() else { return };
+    // Someone copied something else in the meantime; that wins.
+    if clipboard.get_text().ok().as_deref() != Some(ours) {
+        return;
+    }
+    let _ = match content {
+        Some(Content::Text(text)) => clipboard.set_text(text),
+        Some(Content::Image(image)) => clipboard.set_image(image),
+        Some(Content::Other) | None => Ok(()),
+    };
 }
 
 fn preflight(target: &Target) -> Result<(), InsertError> {

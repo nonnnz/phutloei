@@ -60,9 +60,10 @@ python3 scripts/build_worker.py
 ```
 
 ```bash
-pnpm --filter desktop tauri build --bundles app,dmg
+CI=true pnpm --filter desktop tauri build --bundles app,dmg
 ```
 
+`CI=true` skips the step that arranges icons in the disk image. It controls Finder and fails without permission.
 On Windows use `--bundles nsis`. The first command packages the worker and runs its self-test.
 
 ## Changing models

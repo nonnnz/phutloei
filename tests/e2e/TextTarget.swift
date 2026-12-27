@@ -49,4 +49,12 @@ let app = NSApplication.shared
 let delegate = Delegate()
 app.delegate = delegate
 app.setActivationPolicy(.regular)
+// Command-V reaches a text field through the Edit menu.
+let edit = NSMenuItem()
+edit.submenu = NSMenu(title: "Edit")
+edit.submenu?.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+let bar = NSMenu()
+bar.addItem(NSMenuItem())
+bar.addItem(edit)
+app.mainMenu = bar
 app.run()

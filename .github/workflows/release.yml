@@ -63,6 +63,13 @@ jobs:
           fi
           [ "$RUNNER_OS" != macOS ] || [ -n "${APPLE_CERTIFICATE:-}" ] || echo "::warning::macOS build is not notarized"
           pnpm --filter desktop tauri build "${args[@]}" -- --locked
+      - name: Install, start and uninstall
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/smoke_windows.ps1
+      - name: Start the packaged app
+        if: runner.os == 'macOS'
+        run: bash scripts/smoke_macos.sh apps/desktop/src-tauri/target/release/bundle/macos/Phutloei.app
       - name: Collect
         shell: bash
         run: python3 scripts/collect_release.py ${{ matrix.name }} release

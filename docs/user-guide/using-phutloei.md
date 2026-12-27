@@ -67,5 +67,5 @@ after recognition. It does not make the model listen for the word.
 | "No speech was recognised" | Settings, Audio: test the microphone, lower the speech threshold |
 | The first phrase takes long | Settings, Models: load the model at start |
 
-With **Paste**, Phutloei puts text on the clipboard for a moment and then restores the text that was there.
-Some apps, remote desktops and games refuse simulated input. Use copy-only mode for those.
+With **Paste**, Phutloei puts text on the clipboard for a moment and then puts back the text or image that was
+there. Copied files and formatting are lost. Some apps, remote desktops and games refuse simulated input. Use copy-only mode for those.
