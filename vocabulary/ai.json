@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "id": "ai",
+ "name": "AI and Machine Learning",
+ "entries": [
+  {
+   "written": "Codex",
+   "spoken": [
+    "โคเด็กซ์",
+    "โคเด็ก",
+    "codex"
+   ]
+  },
+  {
+   "written": "Claude",
+   "spoken": [
+    "คล็อด",
+    "คลอดเอไอ",
+    "claude"
+   ]
+  },
+  {
+   "written": "ChatGPT",
+   "spoken": [
+    "แชทจีพีที",
+    "แชตจีพีที",
+    "chatgpt",
+    "chat gpt"
+   ]
+  },
+  {
+   "written": "OpenAI",
+   "spoken": [
+    "โอเพนเอไอ",
+    "openai",
+    "open ai"
+   ]
+  },
+  {
+   "written": "AI",
+   "spoken": [
+    "เอไอ",
+    "ai"
+   ]
+  },
+  {
+   "written": "LLM",
+   "spoken": [
+    "แอลแอลเอ็ม",
+    "llm"
+   ]
+  },
+  {
+   "written": "GPU",
+   "spoken": [
+    "จีพียู",
+    "gpu"
+   ]
+  },
+  {
+   "written": "PyTorch",
+   "spoken": [
+    "ไพทอร์ช",
+    "pytorch",
+    "py torch"
+   ]
+  },
+  {
+   "written": "TensorFlow",
+   "spoken": [
+    "เทนเซอร์โฟลว์",
+    "tensorflow",
+    "tensor flow"
+   ]
+  },
+  {
+   "written": "Hugging Face",
+   "spoken": [
+    "ฮักกิ้งเฟซ",
+    "hugging face"
+   ]
+  },
+  {
+   "written": "Ollama",
+   "spoken": [
+    "โอลลาม่า",
+    "โอลามา",
+    "ollama"
+   ]
+  },
+  {
+   "written": "RAG",
+   "spoken": [
+    "แร็ก",
+    "rag"
+   ]
+  },
+  {
+   "written": "prompt",
+   "spoken": [
+    "พรอมต์",
+    "พร้อมท์"
+   ]
+  },
+  {
+   "written": "embedding",
+   "spoken": [
+    "เอ็มเบดดิ้ง"
+   ]
+  },
+  {
+   "written": "token",
+   "spoken": [
+    "โทเคน",
+    "โทเค็น"
+   ]
+  },
+  {
+   "written": "fine-tune",
+   "spoken": [
+    "ไฟน์จูน",
+    "ไฟน์ทูน"
+   ]
+  },
+  {
+   "written": "ONNX",
+   "spoken": [
+    "onnx"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "id": "devops",
+ "name": "DevOps",
+ "entries": [
+  {
+   "written": "Kubernetes",
+   "spoken": [
+    "คูเบอร์เนทีส",
+    "คูเบอร์เนเตส",
+    "คูเบอเนเตส",
+    "kubernetes"
+   ]
+  },
+  {
+   "written": "Docker",
+   "spoken": [
+    "ด็อกเกอร์",
+    "ดอกเกอร์",
+    "ดาเคอร์",
+    "docker"
+   ]
+  },
+  {
+   "written": "Tailscale",
+   "spoken": [
+    "เทลสเกล",
+    "เทลสเกล์",
+    "tailscale",
+    "tail scale"
+   ]
+  },
+  {
+   "written": "Terraform",
+   "spoken": [
+    "เทอราฟอร์ม",
+    "เทราฟอร์ม",
+    "terraform"
+   ]
+  },
+  {
+   "written": "Ansible",
+   "spoken": [
+    "แอนซิเบิล",
+    "ansible"
+   ]
+  },
+  {
+   "written": "Jenkins",
+   "spoken": [
+    "เจนกินส์",
+    "jenkins"
+   ]
+  },
+  {
+   "written": "GitHub Actions",
+   "spoken": [
+    "กิตฮับแอ็กชัน",
+    "github actions"
+   ]
+  },
+  {
+   "written": "CI/CD",
+   "spoken": [
+    "ซีไอซีดี",
+    "ci cd",
+    "cicd"
+   ]
+  },
+  {
+   "written": "AWS",
+   "spoken": [
+    "เอดับเบิลยูเอส",
+    "aws"
+   ]
+  },
+  {
+   "written": "Azure",
+   "spoken": [
+    "อาชัวร์",
+    "azure"
+   ]
+  },
+  {
+   "written": "Google Cloud",
+   "spoken": [
+    "กูเกิลคลาวด์",
+    "google cloud"
+   ]
+  },
+  {
+   "written": "NGINX",
+   "spoken": [
+    "เอ็นจินเอ็กซ์",
+    "nginx"
+   ]
+  },
+  {
+   "written": "Grafana",
+   "spoken": [
+    "กราฟานา",
+    "grafana"
+   ]
+  },
+  {
+   "written": "Prometheus",
+   "spoken": [
+    "โพรมีเธียส",
+    "prometheus"
+   ]
+  },
+  {
+   "written": "Helm",
+   "spoken": [
+    "เฮล์ม"
+   ]
+  },
+  {
+   "written": "Linux",
+   "spoken": [
+    "ลินุกซ์",
+    "linux"
+   ]
+  },
+  {
+   "written": "deploy",
+   "spoken": [
+    "ดีพลอย",
+    "ดีพลอยด์"
+   ]
+  },
+  {
+   "written": "container",
+   "spoken": [
+    "คอนเทนเนอร์"
+   ]
+  },
+  {
+   "written": "cluster",
+   "spoken": [
+    "คลัสเตอร์"
+   ]
+  }
+ ]
+}

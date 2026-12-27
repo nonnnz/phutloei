@@ -1,0 +1,8 @@
+[
+  {"voice": "Kanya", "say": "สวัสดีครับ วันนี้เราจะมาเขียนโปรแกรมกัน", "terms": []},
+  {"voice": "Kanya", "say": "ช่วยสร้าง API ด้วย FastAPI แล้วเชื่อมต่อกับ PostgreSQL", "terms": ["API", "FastAPI", "PostgreSQL"]},
+  {"voice": "Kanya", "say": "ผมอยาก deploy ขึ้น Kubernetes โดยใช้ Docker", "terms": ["deploy", "Kubernetes", "Docker"]},
+  {"voice": "Kanya", "say": "เขียน test ด้วย Playwright ให้หน่อย", "terms": ["test", "Playwright"]},
+  {"voice": "Kanya", "say": "พรุ่งนี้มีประชุมตอนบ่ายสองโมง", "terms": []},
+  {"voice": "Samantha", "say": "Please refactor this function and add unit tests.", "terms": ["refactor", "function", "unit tests"]}
+]

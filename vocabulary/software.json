@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "id": "software",
+ "name": "Software Development",
+ "entries": [
+  {
+   "written": "FastAPI",
+   "spoken": [
+    "ฟาสต์เอพีไอ",
+    "ฟาสเอพีไอ",
+    "ฟาสต์api",
+    "fastapi",
+    "fast api"
+   ]
+  },
+  {
+   "written": "PostgreSQL",
+   "spoken": [
+    "โพสเกรส",
+    "โพสต์เกรส",
+    "โพสต์เกรสคิวแอล",
+    "postgresql",
+    "postgre sql",
+    "postgres sql"
+   ]
+  },
+  {
+   "written": "Playwright",
+   "spoken": [
+    "เพลย์ไรท์",
+    "เพลไรท์",
+    "playwright",
+    "play wright"
+   ]
+  },
+  {
+   "written": "TypeScript",
+   "spoken": [
+    "ไทป์สคริปต์",
+    "ไทป์สคริป",
+    "typescript",
+    "type script"
+   ]
+  },
+  {
+   "written": "JavaScript",
+   "spoken": [
+    "จาวาสคริปต์",
+    "จาวาสคริป",
+    "javascript",
+    "java script"
+   ]
+  },
+  {
+   "written": "Python",
+   "spoken": [
+    "ไพธอน",
+    "ไพทอน",
+    "python"
+   ]
+  },
+  {
+   "written": "React",
+   "spoken": [
+    "รีแอค",
+    "รีแอ็กต์",
+    "รีแอกต์"
+   ]
+  },
+  {
+   "written": "Next.js",
+   "spoken": [
+    "เน็กซ์เจเอส",
+    "เน็กซ์ทเจเอส",
+    "nextjs",
+    "next js"
+   ]
+  },
+  {
+   "written": "Node.js",
+   "spoken": [
+    "โหนดเจเอส",
+    "โนดเจเอส",
+    "nodejs",
+    "node js"
+   ]
+  },
+  {
+   "written": "API",
+   "spoken": [
+    "เอพีไอ",
+    "api"
+   ]
+  },
+  {
+   "written": "SDK",
+   "spoken": [
+    "เอสดีเค",
+    "sdk"
+   ]
+  },
+  {
+   "written": "SQL",
+   "spoken": [
+    "เอสคิวแอล",
+    "sql"
+   ]
+  },
+  {
+   "written": "SQLite",
+   "spoken": [
+    "เอสคิวไลท์",
+    "sqlite"
+   ]
+  },
+  {
+   "written": "JSON",
+   "spoken": [
+    "เจซอน",
+    "เจสัน",
+    "json"
+   ]
+  },
+  {
+   "written": "GitHub",
+   "spoken": [
+    "กิตฮับ",
+    "กิทฮับ",
+    "github",
+    "git hub"
+   ]
+  },
+  {
+   "written": "Git",
+   "spoken": [
+    "กิต"
+   ]
+  },
+  {
+   "written": "VS Code",
+   "spoken": [
+    "วีเอสโค้ด",
+    "vscode",
+    "vs code"
+   ]
+  },
+  {
+   "written": "Redis",
+   "spoken": [
+    "เรดิส",
+    "redis"
+   ]
+  },
+  {
+   "written": "MongoDB",
+   "spoken": [
+    "มองโกดีบี",
+    "mongodb",
+    "mongo db"
+   ]
+  },
+  {
+   "written": "Tailwind CSS",
+   "spoken": [
+    "เทลวินด์",
+    "tailwind css"
+   ]
+  },
+  {
+   "written": "Rust",
+   "spoken": [
+    "รัสต์"
+   ]
+  },
+  {
+   "written": "unit test",
+   "spoken": [
+    "ยูนิตเทส",
+    "ยูนิตเทสต์"
+   ]
+  },
+  {
+   "written": "pull request",
+   "spoken": [
+    "พูลรีเควส",
+    "พูลรีเควสต์"
+   ]
+  },
+  {
+   "written": "refactor",
+   "spoken": [
+    "รีแฟคเตอร์",
+    "รีแฟกเตอร์"
+   ]
+  },
+  {
+   "written": "frontend",
+   "spoken": [
+    "ฟรอนต์เอนด์",
+    "ฟรอนเอนด์"
+   ]
+  },
+  {
+   "written": "backend",
+   "spoken": [
+    "แบ็กเอนด์",
+    "แบคเอนด์"
+   ]
+  },
+  {
+   "written": "HTML",
+   "spoken": [
+    "เอชทีเอ็มแอล",
+    "html"
+   ]
+  },
+  {
+   "written": "CSS",
+   "spoken": [
+    "ซีเอสเอส",
+    "css"
+   ]
+  },
+  {
+   "written": "URL",
+   "spoken": [
+    "ยูอาร์แอล",
+    "url"
+   ]
+  },
+  {
+   "written": "HTTP",
+   "spoken": [
+    "เอชทีทีพี",
+    "http"
+   ]
+  }
+ ]
+}

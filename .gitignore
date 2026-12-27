@@ -1,0 +1,31 @@
+node_modules/
+dist/
+target/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+*.spec.bak
+.DS_Store
+.env*
+*.log
+# Weights, audio and signing material never belong in Git
+*.onnx
+*.gguf
+*.safetensors
+model.bin
+*.wav
+*.aiff
+*.flac
+*.key
+*.p12
+*.pfx
+*.pem
+# Local tools
+graft/
+.claude/
+apps/desktop/src-tauri/gen/schemas/
+apps/desktop/src-tauri/worker/

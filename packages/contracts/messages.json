@@ -1,0 +1,36 @@
+{
+  "protocol": 1,
+  "to_worker": [
+    {"type": "configure", "id": 1, "config": {"model": "visai-streaming-ctc", "threads": 4, "device": "cpu", "retention_minutes": 10, "endpoint": {"silence_ms": 700, "min_speech_ms": 160, "max_segment_ms": 20000, "threshold": 0.5, "pre_roll_ms": 320, "post_roll_ms": 320}, "text": {"normalize": true, "script_spacing": true, "vocabulary": true, "spelling": false, "punctuation": true, "numbers": false, "fillers": false}, "vocabulary": {"โพสเกรส": "PostgreSQL"}}},
+    {"type": "load", "id": 2},
+    {"type": "start", "id": 3, "session": "s-1"},
+    {"type": "audio", "session": "s-1", "bytes": 4},
+    {"type": "commit", "session": "s-1"},
+    {"type": "stop", "session": "s-1"},
+    {"type": "cancel", "session": "s-1"},
+    {"type": "translate", "id": 4, "phrases": ["สวัสดี"], "model": "opus-mt-th-en"},
+    {"type": "models.list", "id": 5},
+    {"type": "models.download", "id": 6, "model": "opus-mt-th-en"},
+    {"type": "models.cancel", "id": 7, "model": "opus-mt-th-en"},
+    {"type": "models.remove", "id": 8, "model": "opus-mt-th-en"},
+    {"type": "models.verify", "id": 9, "model": "opus-mt-th-en"},
+    {"type": "models.import", "id": 10, "path": "/models"},
+    {"type": "diagnostics", "id": 11},
+    {"type": "unload", "id": 12},
+    {"type": "shutdown"}
+  ],
+  "from_worker": [
+    {"type": "ready", "protocol": 1, "version": "0.1.0", "pid": 42},
+    {"type": "model_status", "model": "visai-streaming-ctc", "status": "ready", "load_ms": 640},
+    {"type": "speech_start", "session": "s-1", "seq": 1},
+    {"type": "partial", "session": "s-1", "seq": 1, "text": "สวัสดี"},
+    {"type": "finalizing", "session": "s-1", "seq": 1},
+    {"type": "segment", "session": "s-1", "seq": 1, "raw": "สวัสดีครับ", "text": "สวัสดีครับ", "reason": "pause", "audio_ms": 2100, "finalize_ms": 14.2},
+    {"type": "discarded", "session": "s-1", "seq": 2, "reason": "too_short"},
+    {"type": "session_end", "session": "s-1", "segments": 1},
+    {"type": "download_progress", "model": "opus-mt-th-en", "done": 10, "total": 20},
+    {"type": "response", "id": 5, "ok": true, "result": {"models": []}},
+    {"type": "response", "id": 6, "ok": false, "code": "ModelError", "message": "checksum mismatch"},
+    {"type": "error", "code": "inference_failed", "message": "boom", "session": "s-1"}
+  ]
+}

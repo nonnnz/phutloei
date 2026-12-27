@@ -1,0 +1,56 @@
+[project]
+name = "phutloei-worker"
+version = "0.1.0"
+description = "Phutloei local AI worker: streaming ASR, text processing, translation"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+  "numpy>=2.0",
+  "onnxruntime>=1.20",
+  "pythaiasr==2.6.2",
+  "pythainlp>=5.0",
+  "ctranslate2>=4.5",
+  "sentencepiece>=0.2",
+  "silero-vad==6.3",
+  "certifi",
+]
+
+[project.scripts]
+phutloei-worker = "phutloei_worker.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "pyinstaller>=6.11"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phutloei_worker"]
+
+# silero-vad is used only for its MIT-licensed ONNX weights; PyTorch is never imported.
+[tool.uv]
+override-dependencies = [
+  "torch ; sys_platform == 'never'",
+  "torchaudio ; sys_platform == 'never'",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+[[tool.mypy.overrides]]
+module = ["pythaiasr.*", "pythainlp.*", "ctranslate2.*", "sentencepiece.*", "onnxruntime.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs downloaded model weights"]

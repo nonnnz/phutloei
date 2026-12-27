@@ -1,0 +1,87 @@
+{
+ "version": 1,
+ "id": "general",
+ "name": "General Thai-English",
+ "entries": [
+  {
+   "written": "LINE",
+   "spoken": [
+    "ไลน์แอป"
+   ]
+  },
+  {
+   "written": "Facebook",
+   "spoken": [
+    "เฟซบุ๊ก",
+    "เฟสบุ๊ค",
+    "facebook"
+   ]
+  },
+  {
+   "written": "YouTube",
+   "spoken": [
+    "ยูทูบ",
+    "ยูทูป",
+    "youtube",
+    "you tube"
+   ]
+  },
+  {
+   "written": "Google",
+   "spoken": [
+    "กูเกิล",
+    "กูเกิ้ล",
+    "google"
+   ]
+  },
+  {
+   "written": "iPhone",
+   "spoken": [
+    "ไอโฟน",
+    "iphone"
+   ]
+  },
+  {
+   "written": "Android",
+   "spoken": [
+    "แอนดรอยด์",
+    "android"
+   ]
+  },
+  {
+   "written": "macOS",
+   "spoken": [
+    "แมคโอเอส",
+    "macos",
+    "mac os"
+   ]
+  },
+  {
+   "written": "Windows",
+   "spoken": [
+    "วินโดวส์"
+   ]
+  },
+  {
+   "written": "Wi-Fi",
+   "spoken": [
+    "ไวไฟ",
+    "wifi",
+    "wi fi"
+   ]
+  },
+  {
+   "written": "Obsidian",
+   "spoken": [
+    "ออบซิเดียน",
+    "obsidian"
+   ]
+  },
+  {
+   "written": "Phutloei",
+   "spoken": [
+    "phutloei"
+   ]
+  }
+ ]
+}

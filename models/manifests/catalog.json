@@ -1,0 +1,371 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "visai-streaming-ctc",
+      "kind": "asr",
+      "provider": "visai-streaming",
+      "options": {
+        "precision": "int8",
+        "mode": "ctc-stream",
+        "chunk": 5
+      },
+      "name": "VISAI OpenSpeech Streaming",
+      "variant": "CTC, INT8",
+      "preset": "balanced",
+      "summary": "Default. Live partials for Thai, English and Chinese.",
+      "languages": [
+        "th",
+        "en",
+        "zh"
+      ],
+      "streaming": true,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "quantization": "int8",
+      "ram_mb": 560,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://huggingface.co/VISAI-AI/visai-openspeech-streaming-flash-preview",
+      "attribution": "VISAI AI; ONNX INT8 build by PyThaiNLP",
+      "repo": "pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx",
+      "revision": "b35abbf0f09cd01d791ca58be16138ba3caad6d6",
+      "files": [
+        {
+          "path": "spec.json",
+          "size": 212593,
+          "sha256": "03d1594837955c6272ecdde15e845ee01c788e5077965c354b735856502e1c2f"
+        },
+        {
+          "path": "mel_stats.json",
+          "size": 3468,
+          "sha256": "0bcee66f50909bee5fdabd865bbbd427d3a32e194f4d09854c6808d06b4e847a"
+        },
+        {
+          "path": "tokenizer.model",
+          "size": 437113,
+          "sha256": "09932f3fff6cd869cc91de5bfb4f76599bff373e22bc1d26fe334a21dba3775f"
+        },
+        {
+          "path": "frontend.fp32.onnx",
+          "size": 1147710,
+          "sha256": "ce652eb1c30328b60a1c20381640552dd66f8dae03c2b59b7331f315cbf1e2aa"
+        },
+        {
+          "path": "encoder_chunk_c5.int8.onnx",
+          "size": 266345482,
+          "sha256": "bbe240fe4f8db49db10d5a86402ea325847367ad864e875dff1e3a669ab43400"
+        }
+      ]
+    },
+    {
+      "id": "visai-streaming-decoder",
+      "kind": "asr",
+      "provider": "visai-streaming",
+      "options": {
+        "precision": "int8",
+        "mode": "dec-stream",
+        "chunk": 5,
+        "lead_silence_ms": 240
+      },
+      "name": "VISAI OpenSpeech Streaming",
+      "variant": "Attention decoder, INT8",
+      "preset": "quality",
+      "summary": "Better casing and accuracy; needs about 1 GB of memory.",
+      "languages": [
+        "th",
+        "en",
+        "zh"
+      ],
+      "streaming": true,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "quantization": "int8",
+      "ram_mb": 990,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://huggingface.co/VISAI-AI/visai-openspeech-streaming-flash-preview",
+      "attribution": "VISAI AI; ONNX INT8 build by PyThaiNLP",
+      "repo": "pythainlp/pythaiasr-visai-openspeech-streaming-flash-preview-onnx",
+      "revision": "b35abbf0f09cd01d791ca58be16138ba3caad6d6",
+      "files": [
+        {
+          "path": "spec.json",
+          "size": 212593,
+          "sha256": "03d1594837955c6272ecdde15e845ee01c788e5077965c354b735856502e1c2f"
+        },
+        {
+          "path": "mel_stats.json",
+          "size": 3468,
+          "sha256": "0bcee66f50909bee5fdabd865bbbd427d3a32e194f4d09854c6808d06b4e847a"
+        },
+        {
+          "path": "tokenizer.model",
+          "size": 437113,
+          "sha256": "09932f3fff6cd869cc91de5bfb4f76599bff373e22bc1d26fe334a21dba3775f"
+        },
+        {
+          "path": "frontend.fp32.onnx",
+          "size": 1147710,
+          "sha256": "ce652eb1c30328b60a1c20381640552dd66f8dae03c2b59b7331f315cbf1e2aa"
+        },
+        {
+          "path": "encoder_chunk_c5.int8.onnx",
+          "size": 266345482,
+          "sha256": "bbe240fe4f8db49db10d5a86402ea325847367ad864e875dff1e3a669ab43400"
+        },
+        {
+          "path": "dec_stream_cross.int8.onnx",
+          "size": 7166447,
+          "sha256": "1d00521812e3a7136a6050ab72a96dd66c98d0a8fd37981790d9a4eb5a590722"
+        },
+        {
+          "path": "dec_stream_prefill.int8.onnx",
+          "size": 134651236,
+          "sha256": "5acabf295e52890946acf50a7fe0e3bf06be503893c1ff19f9ae06cb077d3d48"
+        },
+        {
+          "path": "dec_stream_step.int8.onnx",
+          "size": 134576478,
+          "sha256": "67d6399d3e24f3c3de1eb049469dd51e0e89721d3d98aa053bf7c0e4a0ac7ab3"
+        }
+      ]
+    },
+    {
+      "id": "paxa-poopeyasr-50m",
+      "kind": "asr",
+      "provider": "paxa",
+      "options": {
+        "precision": "int8",
+        "lead_silence_ms": 240
+      },
+      "name": "Paxa PoopeyASR 50M",
+      "variant": "INT8",
+      "preset": "fast",
+      "summary": "Small and fast. Live partials for Thai and English.",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "streaming": true,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "quantization": "int8",
+      "ram_mb": 320,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://huggingface.co/pythainlp/pythaiasr-paxa-poopeyasr-50m-onnx",
+      "attribution": "Paxa Labs; ONNX INT8 build by PyThaiNLP",
+      "repo": "pythainlp/pythaiasr-paxa-poopeyasr-50m-onnx",
+      "revision": "59dc57be3c56be657fcafa72cbf0951a9038e3cb",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1109,
+          "sha256": "78358f5c3641330c906baa889367943c5d7d145d3c88a234f4112a7b24c4ca4b"
+        },
+        {
+          "path": "cut.fp32.onnx",
+          "size": 5254751,
+          "sha256": "5de13f6d64a6483872cb107cba45ba9d15ef95c1852b2797618cc69d587b3552"
+        },
+        {
+          "path": "front.fp32.onnx",
+          "size": 1615657,
+          "sha256": "555d29d5c69e048fbc3c33ed23375638d245dfec1493da6d5c0edb9926233b28"
+        },
+        {
+          "path": "pos.fp32.onnx",
+          "size": 1146067,
+          "sha256": "94ae5f8ba1491bf4c3bea9b5229bf993636f1ed3484e5998e4cdebb6677c1367"
+        },
+        {
+          "path": "frame_encoder.int8.onnx",
+          "size": 14459287,
+          "sha256": "1bf00da2300473c3f8091a259a18afd3a764c59003057a7be7c2371fb0983192"
+        },
+        {
+          "path": "syllable_reader.int8.onnx",
+          "size": 34775520,
+          "sha256": "56414283640ddf05bcf035c879ee6d9b4537d8dce3c0e244784dcadc86a37ad7"
+        }
+      ]
+    },
+    {
+      "id": "typhoon-asr-edge",
+      "kind": "asr",
+      "provider": "typhoon-edge",
+      "options": {
+        "precision": "int8"
+      },
+      "name": "Typhoon ASR Edge",
+      "variant": "INT8, phrase by phrase",
+      "preset": "ultralight",
+      "summary": "Smallest download. Text appears when a phrase ends.",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "streaming": false,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "quantization": "int8",
+      "ram_mb": null,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://huggingface.co/typhoon-ai/typhoon-asr-edge",
+      "attribution": "Typhoon (SCB 10X); ONNX INT8 build by PyThaiNLP",
+      "repo": "pythainlp/pythaiasr-typhoon-asr-edge-streaming-onnx",
+      "revision": "ae16cc4990a58b381b0c6b0e54f70e78f069d4d5",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 318,
+          "sha256": "a320a2ee59fb55211a9f3df718877f0a42f55a6e76cafba07347f6fcc7bcf8b6"
+        },
+        {
+          "path": "tokenizer.model",
+          "size": 39812,
+          "sha256": "583a8eff9711bf6aef637d83ee617c5fcf8d56b25cb18f3a9b3f3ed45402f1f9"
+        },
+        {
+          "path": "encoder.int8.onnx",
+          "size": 37855901,
+          "sha256": "30d3b9dbfbbdbab5daabbeba36377c7f35dc4437f133ba0bb0327ab73b81e64b"
+        },
+        {
+          "path": "decoder_joint.int8.onnx",
+          "size": 6518881,
+          "sha256": "c3137a6fe22016871566c6e23a2ca9b3e134c69a0d4f0a672dd2de68e0d28fc6"
+        },
+        {
+          "path": "ctc_head.int8.onnx",
+          "size": 535492,
+          "sha256": "b30d0858f582b5a3572aa5a5dc9de0eb5383483ee5db63cedf683b1ae914df72"
+        }
+      ]
+    },
+    {
+      "id": "lomasub-open",
+      "kind": "asr",
+      "provider": "lomasub",
+      "options": {
+        "precision": "int4"
+      },
+      "name": "Lomasub Open 166M",
+      "variant": "INT4, phrase by phrase",
+      "preset": null,
+      "summary": "Whisper-based. Text appears when a phrase ends.",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "streaming": false,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu",
+        "cuda"
+      ],
+      "quantization": "int4",
+      "ram_mb": null,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/lomasub/lomasub-open",
+      "attribution": "Lomasub; ONNX INT4 build by PyThaiNLP",
+      "repo": "pythainlp/pythaiasr-lomasub-open-onnx-int4",
+      "revision": "321c4cbb2da666e76a240a1ef4a8175b99555e41",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1230,
+          "sha256": "ad8830e2dce8825f9af35395bf3821fe8bfb8fd775daee39c2e6c740a60239f6"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 3744,
+          "sha256": "dacb2804d5320a503f9ead82f71d38dd2632ecd9e891c4beb3b0a5faf40663ff"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 4548483,
+          "sha256": "f36ba4602c85ee730ce15deae1f0c24c62ecd96e5b4e03c46cc064789d178dc9"
+        },
+        {
+          "path": "encoder_model.onnx",
+          "size": 66114275,
+          "sha256": "c4a080b3e60179ccea99eccd628875c06007e9a452ba234be64c4024aa4fb34e"
+        },
+        {
+          "path": "decoder_model.onnx",
+          "size": 209546024,
+          "sha256": "68f6d4c1040e39ba7276b1b47e9e346bed5fe75c935f11ba0f661385fa0b4d6c"
+        },
+        {
+          "path": "decoder_with_past_model.onnx",
+          "size": 206571327,
+          "sha256": "a74240a902c685c7bd2f4d0c450f83c1ce5c7ba2e9277a208c2acb32ef5c03d9"
+        }
+      ]
+    },
+    {
+      "id": "opus-mt-th-en",
+      "kind": "translation",
+      "provider": "ctranslate2",
+      "options": {},
+      "name": "OPUS-MT Thai to English",
+      "variant": "CTranslate2",
+      "preset": null,
+      "summary": "Offline translation to English.",
+      "languages": [
+        "th",
+        "en"
+      ],
+      "streaming": false,
+      "keyword_boosting": false,
+      "devices": [
+        "cpu"
+      ],
+      "quantization": "int8",
+      "ram_mb": null,
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Helsinki-NLP/opus-mt-th-en",
+      "attribution": "Helsinki-NLP; CTranslate2 conversion by ooeoeo",
+      "repo": "ooeoeo/opus-mt-th-en-ct2-float16",
+      "revision": "db1dede419e76d964459ac25a6402d7c631e1688",
+      "files": [
+        {
+          "path": "config.json",
+          "size": 223,
+          "sha256": "8f6496adfc930cbfecbe8281112197705c488fab47d34b4829b06d7f478909af"
+        },
+        {
+          "path": "model.bin",
+          "size": 152738571,
+          "sha256": "18837c0cd22efbbd7251c828f6091c1a26e3db25aefc4ee3333370a56f79dd6f"
+        },
+        {
+          "path": "shared_vocabulary.json",
+          "size": 2103329,
+          "sha256": "959821990166b8a53cef2fc9d0d9d03b5e31f6aef72d00ddbfd22eac45402f18"
+        },
+        {
+          "path": "source.spm",
+          "size": 1213743,
+          "sha256": "01ecb88d0f92bbb20c21257b92e93e301a10971ecd60971e8e637bc3eacd9124"
+        },
+        {
+          "path": "target.spm",
+          "size": 810346,
+          "sha256": "fc618401104178afa0e8d67d469a49f8e71cd3151c51d640a7003a1f71b16b1e"
+        }
+      ]
+    }
+  ]
+}

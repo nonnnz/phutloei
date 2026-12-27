@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "id": "security",
+ "name": "Cybersecurity",
+ "entries": [
+  {
+   "written": "CVE",
+   "spoken": [
+    "ซีวีอี",
+    "cve"
+   ]
+  },
+  {
+   "written": "XSS",
+   "spoken": [
+    "เอ็กซ์เอสเอส",
+    "xss"
+   ]
+  },
+  {
+   "written": "CSRF",
+   "spoken": [
+    "csrf"
+   ]
+  },
+  {
+   "written": "OAuth",
+   "spoken": [
+    "โอออธ",
+    "oauth",
+    "o auth"
+   ]
+  },
+  {
+   "written": "JWT",
+   "spoken": [
+    "เจดับเบิลยูที",
+    "jwt"
+   ]
+  },
+  {
+   "written": "TLS",
+   "spoken": [
+    "ทีแอลเอส",
+    "tls"
+   ]
+  },
+  {
+   "written": "SSH",
+   "spoken": [
+    "เอสเอสเอช",
+    "ssh"
+   ]
+  },
+  {
+   "written": "VPN",
+   "spoken": [
+    "วีพีเอ็น",
+    "vpn"
+   ]
+  },
+  {
+   "written": "firewall",
+   "spoken": [
+    "ไฟร์วอลล์",
+    "ไฟร์วอล"
+   ]
+  },
+  {
+   "written": "SIEM",
+   "spoken": [
+    "siem"
+   ]
+  },
+  {
+   "written": "phishing",
+   "spoken": [
+    "ฟิชชิ่ง"
+   ]
+  },
+  {
+   "written": "ransomware",
+   "spoken": [
+    "แรนซัมแวร์"
+   ]
+  },
+  {
+   "written": "malware",
+   "spoken": [
+    "มัลแวร์"
+   ]
+  },
+  {
+   "written": "MFA",
+   "spoken": [
+    "เอ็มเอฟเอ",
+    "mfa"
+   ]
+  },
+  {
+   "written": "OWASP",
+   "spoken": [
+    "โอวาสป์",
+    "owasp"
+   ]
+  }
+ ]
+}

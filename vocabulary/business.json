@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "id": "business",
+ "name": "Business",
+ "entries": [
+  {
+   "written": "KPI",
+   "spoken": [
+    "เคพีไอ",
+    "kpi"
+   ]
+  },
+  {
+   "written": "OKR",
+   "spoken": [
+    "โอเคอาร์",
+    "okr"
+   ]
+  },
+  {
+   "written": "ROI",
+   "spoken": [
+    "อาร์โอไอ",
+    "roi"
+   ]
+  },
+  {
+   "written": "B2B",
+   "spoken": [
+    "บีทูบี",
+    "b2b"
+   ]
+  },
+  {
+   "written": "SaaS",
+   "spoken": [
+    "ซาส",
+    "saas"
+   ]
+  },
+  {
+   "written": "CRM",
+   "spoken": [
+    "ซีอาร์เอ็ม",
+    "crm"
+   ]
+  },
+  {
+   "written": "ERP",
+   "spoken": [
+    "อีอาร์พี",
+    "erp"
+   ]
+  },
+  {
+   "written": "CEO",
+   "spoken": [
+    "ซีอีโอ",
+    "ceo"
+   ]
+  },
+  {
+   "written": "CTO",
+   "spoken": [
+    "ซีทีโอ",
+    "cto"
+   ]
+  },
+  {
+   "written": "CFO",
+   "spoken": [
+    "ซีเอฟโอ",
+    "cfo"
+   ]
+  },
+  {
+   "written": "HR",
+   "spoken": [
+    "เอชอาร์",
+    "hr"
+   ]
+  },
+  {
+   "written": "PDF",
+   "spoken": [
+    "พีดีเอฟ",
+    "pdf"
+   ]
+  },
+  {
+   "written": "Excel",
+   "spoken": [
+    "เอ็กเซล"
+   ]
+  },
+  {
+   "written": "PowerPoint",
+   "spoken": [
+    "พาวเวอร์พอยต์",
+    "พาวเวอร์พอยท์",
+    "powerpoint",
+    "power point"
+   ]
+  },
+  {
+   "written": "deadline",
+   "spoken": [
+    "เดดไลน์"
+   ]
+  },
+  {
+   "written": "roadmap",
+   "spoken": [
+    "โรดแมป",
+    "โรดแมพ"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+[package]
+name = "phutloei"
+version = "0.1.0"
+description = "Local-first voice dictation"
+authors = ["Phutloei contributors"]
+license = "Apache-2.0"
+repository = "https://github.com/nonnnz/phutloei"
+edition = "2021"
+rust-version = "1.85"
+
+[lib]
+name = "phutloei_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+cpal = "0.18"
+arboard = "3"
+rusqlite = { version = "0.44", features = ["bundled"] }
+keyring = "4"
+uuid = { version = "1", features = ["v4"] }
+log = "0.4"
+env_logger = "0.11"
+thiserror = "2"
+url = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = "0.3"
+core-graphics = "0.25"
+core-foundation = "0.10"
+accessibility-sys = "0.2"
+tauri-nspanel = "2.1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+  "Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Threading", "Win32_System_Com", "Win32_UI_Accessibility", "Win32_Security",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
