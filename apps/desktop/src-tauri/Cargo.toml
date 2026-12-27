@@ -1,6 +1,6 @@
 [package]
 name = "phutloei"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local-first voice dictation"
 authors = ["Phutloei contributors"]
 license = "Apache-2.0"

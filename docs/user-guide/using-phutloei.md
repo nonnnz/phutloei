@@ -66,6 +66,12 @@ Speech models often write technical words the way they sound. Vocabulary packs r
 such as โพสเกรส with PostgreSQL. Add your own under **Settings, Text, Your words**. This is a replacement
 after recognition. It does not make the model listen for the word.
 
+## Updates
+
+Use **Settings, General, Updates, Check now**. If there is a new version, the button installs it and restarts
+Phutloei. Turn on **Check when Phutloei starts** to be told about new versions. Checking contacts GitHub. An update
+is installed only if it is signed with the project's key. Version 0.1.0 cannot update itself, so install over it.
+
 ## When something goes wrong
 
 | Problem | Try |

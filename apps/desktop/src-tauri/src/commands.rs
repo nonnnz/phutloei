@@ -101,7 +101,14 @@ pub async fn update(app: AppHandle, install: bool) -> Result<Option<String>> {
     use tauri_plugin_updater::UpdaterExt;
     let key = UPDATE_KEY.filter(|k| !k.is_empty()).ok_or("This build cannot update itself")?;
     let endpoint = url::Url::parse(UPDATE_URL).map_err(text)?;
-    let builder = app.updater_builder().pubkey(key).endpoints(vec![endpoint]).map_err(text)?;
+    // On Windows the installer starts from inside `install` and this process ends there.
+    let closing = app.clone();
+    let builder = app
+        .updater_builder()
+        .on_before_exit(move || closing.state::<AppState>().worker.shutdown())
+        .pubkey(key)
+        .endpoints(vec![endpoint])
+        .map_err(text)?;
     let Some(update) = builder.build().map_err(text)?.check().await.map_err(text)? else {
         return Ok(None);
     };

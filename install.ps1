@@ -23,6 +23,11 @@
       throw "The download is damaged or was changed. Nothing was installed."
     }
     Write-Host "Checksum is correct. Installing..."
+    # A running copy keeps its files locked.
+    $old = Join-Path $env:LOCALAPPDATA "Phutloei"
+    Get-Process phutloei, phutloei-worker -ErrorAction SilentlyContinue |
+      Where-Object { $_.Path -and $_.Path.StartsWith("$old\") } |
+      ForEach-Object { Stop-Process $_ -Force -ErrorAction SilentlyContinue; $_.WaitForExit(5000) | Out-Null }
     $run = Start-Process $setup -ArgumentList "/S" -Wait -PassThru
     if ($run.ExitCode -ne 0) { throw "The installer failed with code $($run.ExitCode)." }
   } finally {

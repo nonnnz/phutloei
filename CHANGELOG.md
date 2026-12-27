@@ -4,6 +4,11 @@ This project uses [semantic versioning](https://semver.org).
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-27
+
+- Phutloei can update itself: Settings, General, Updates. It can also check each time it starts, if you turn that on.
+- Installing over a running copy on Windows no longer fails because its files are in use
+
 ## 0.1.0 - 2026-12-27
 
 First version.

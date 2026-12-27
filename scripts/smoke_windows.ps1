@@ -16,7 +16,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Raw install
 if (Test-Path (Join-Path $env:LOCALAPPDATA "Phutloei/phutloei.exe")) { throw "a wrong checksum was accepted" }
 "$((Get-FileHash $setup.FullName).Hash.ToLower())  $name" | Set-Content $sums
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Raw install.ps1 | iex"
-Stop-Process -Id $server.Id
 $dir = Join-Path $env:LOCALAPPDATA "Phutloei"
 $exe = Join-Path $dir "phutloei.exe"
 if (-not (Test-Path $exe)) { throw "not installed: $exe" }
@@ -33,6 +32,13 @@ if (-not $engine) { throw "the engine did not start" }
 Start-Sleep 5
 if ($app.HasExited) { throw "the app exited with $($app.ExitCode)" }
 if (-not (Get-Process phutloei-worker -ErrorAction SilentlyContinue)) { throw "the engine exited" }
+# Updating with the same command must work while the app is running.
+& "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Raw install.ps1 | iex"
+if ($LASTEXITCODE -ne 0) { throw "updating a running app failed" }
+Stop-Process -Id $server.Id
+$app = Start-Process $exe -PassThru
+Start-Sleep 10
+if ($app.HasExited -or -not (Get-Process phutloei-worker -ErrorAction SilentlyContinue)) { throw "the updated app did not start" }
 Stop-Process -Id $app.Id
 Start-Sleep 3
 if (Get-Process phutloei-worker -ErrorAction SilentlyContinue) { throw "the engine outlived the app" }
