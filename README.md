@@ -9,13 +9,18 @@
 Voice typing on Windows and macOS, in the apps you already use.<br>
 Made for Thai mixed with English. Runs on your computer, not in the cloud.
 
-[![Latest release](https://img.shields.io/github/v/release/nonnnz/phutloei?label=release&color=3f7d6e)](https://github.com/nonnnz/phutloei/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/nonnnz/phutloei/ci.yml?branch=main&label=checks)](https://github.com/nonnnz/phutloei/actions/workflows/ci.yml)
-[![Licence](https://img.shields.io/badge/licence-Apache--2.0-5d6864)](LICENSE)
+[![Latest release](https://badgen.net/github/release/nonnnz/phutloei?label=release&color=3f7d6e)](https://github.com/nonnnz/phutloei/releases/latest)
+[![CI](https://github.com/nonnnz/phutloei/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nonnnz/phutloei/actions/workflows/ci.yml)
+![Platform: Windows and macOS](docs/images/badges/platform.svg)
+![Speech: Thai and English](docs/images/badges/language.svg)
+![Voice stays on your device](docs/images/badges/privacy.svg)
+[![Licence: Apache-2.0](docs/images/badges/licence.svg)](LICENSE)
 
-[**Download for Windows**](https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-windows-x64-setup.exe)
- · [**Mac, Apple Silicon**](https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-macos-arm64.dmg)
- · [**Mac, Intel**](https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-macos-x64.dmg)
+<a href="https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-windows-x64-setup.exe"><img src="docs/images/badges/download-windows.svg" width="232" alt="Download for Windows"></a>
+<a href="https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-macos-arm64.dmg"><img src="docs/images/badges/download-mac-arm64.svg" width="232" alt="Download for Mac with Apple Silicon"></a>
+<a href="https://github.com/nonnnz/phutloei/releases/latest/download/Phutloei-macos-x64.dmg"><img src="docs/images/badges/download-mac-x64.svg" width="232" alt="Download for Mac with Intel"></a>
+
+[Install](#install) · [Use it](#use-it) · [Features](#what-it-does) · [Privacy](#private-by-design) · [Models](#speech-models) · [How it works](#how-it-works) · [FAQ](#faq) · [ภาษาไทย](#ภาษาไทย)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-dark.webp">
@@ -25,9 +30,6 @@ Made for Thai mixed with English. Runs on your computer, not in the cloud.
 <sub>Illustration of the flow. The bar and wheel look like this in the app.</sub>
 
 </div>
-
-**ภาษาไทย:** คลิกช่องข้อความใดก็ได้ กดคีย์ลัด แล้วพูด เมื่อเว้นจังหวะ ข้อความจะถูกพิมพ์ให้ทันที
-รองรับไทยปนอังกฤษ และประมวลผลเสียงในเครื่องของคุณ
 
 ## Install
 
@@ -73,12 +75,25 @@ Hold-to-talk works with both.
 
 ## What it does
 
-- **Types where you are.** Straight into the field you clicked, with no window to copy from.
-- **Follows your pauses.** Text appears phrase by phrase. It is never typed twice or rewritten.
-- **Stays careful.** It never presses Enter, skips password fields, and waits if you switch to another app.
-- **Translates.** Turn Thai into English offline, or open the text in Google Translate.
-- **Learns your words.** Add names and terms that the model spells wrong.
-- **Speaks Thai too.** Settings are in English and Thai, light and dark.
+| Feature | What you get |
+| --- | --- |
+| **Types where you are** | Straight into the field you clicked, with no window to copy from. |
+| **Follows your pauses** | Text appears phrase by phrase. It is never typed twice or rewritten. |
+| **Stays careful** | It never presses Enter, skips password fields, and waits if you switch to another app. |
+| **Translates** | Thai to English offline, or open the text in Google Translate. |
+| **Learns your words** | Add names and terms that the model spells wrong. |
+| **Speaks Thai too** | Settings are in English and Thai, light and dark. |
+
+### After you stop
+
+A wheel opens near the pointer and closes by itself after 3 seconds.
+
+| Wheel position | Action |
+| --- | --- |
+| Top | Copy the transcript |
+| Right | Translate to English |
+| Bottom | Open in Google Translate |
+| Left | Edit the transcript |
 
 ## Private by design
 
@@ -101,6 +116,89 @@ Pick one in Settings. All run on an ordinary processor, without a graphics card.
 
 On an Apple M5 Pro, text lands about 0.55 seconds after you stop speaking. Other computers have not been
 measured. See the [method and results](memories/BENCHMARKS.md).
+
+## How it works
+
+A Tauri app owns everything you see. A Python worker owns the speech models. They talk over private pipes,
+with no network port.
+
+```mermaid
+flowchart LR
+  mic([Microphone]) --> vad[Detect speech<br>and pauses]
+  vad --> asr[Streaming<br>speech model]
+  asr --> clean[Clean up text]
+  clean --> check{Same field,<br>not a password?}
+  check -- yes --> type([Typed into your app])
+```
+
+If you move to another window, the phrase waits until you return. More in the
+[architecture overview](docs/architecture/overview.md).
+
+## Build from source
+
+You need Node 22, [pnpm](https://pnpm.io), [uv](https://docs.astral.sh/uv/) and stable Rust, plus the
+[platform tools](docs/development/setup.md).
+
+```bash
+pnpm install
+uv sync --project engines/ai-worker
+pnpm dev
+```
+
+## FAQ
+
+<details>
+<summary><b>Why does Windows or macOS warn me about the download?</b></summary>
+<br>
+
+The installers are not signed yet. Check the file's hash, then follow the
+[installation guide](docs/user-guide/installation.md).
+</details>
+
+<details>
+<summary><b>Nothing is typed on my Mac.</b></summary>
+<br>
+
+Allow Phutloei under **System Settings, Privacy & Security, Accessibility**. After an update you may need to
+remove it from the list and add it again.
+</details>
+
+<details>
+<summary><b>Some characters are missing in one app.</b></summary>
+<br>
+
+Set **Settings, General, Typing method** to **Paste**.
+</details>
+
+<details>
+<summary><b>How do I update?</b></summary>
+<br>
+
+Use **Settings, General, Updates, Check now**, or run the install command again. Version 0.1.0 cannot update
+itself, so install over it.
+</details>
+
+<details>
+<summary><b>Can I use it without internet?</b></summary>
+<br>
+
+Yes, once a model is downloaded. You can also copy a model folder from another computer and use
+**Settings, Models, Import model folder**.
+</details>
+
+## ภาษาไทย
+
+**พูดเลย** พิมพ์ด้วยเสียงบน Windows และ macOS ในแอปที่คุณใช้อยู่แล้ว ออกแบบมาสำหรับภาษาไทยปนอังกฤษ
+และประมวลผลเสียงในเครื่องของคุณ
+
+1. คลิกช่องข้อความใดก็ได้
+2. กด <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> (บน Mac คือ <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>Space</kbd>)
+3. พูด เมื่อเว้นจังหวะ ข้อความจะถูกพิมพ์ให้ทันที
+4. กดคีย์ลัดอีกครั้งเพื่อหยุด
+
+- เสียงของคุณไม่ถูกบันทึกหรือส่งออกไปที่ใด ไม่ต้องสมัครบัญชี
+- โปรแกรมไม่กด Enter ให้ และไม่พิมพ์ลงในช่องรหัสผ่าน
+- โปรแกรมติดตั้งยังไม่ได้ลงลายเซ็นดิจิทัล ระบบอาจเตือนตอนเปิดครั้งแรก ดู[คู่มือติดตั้ง](docs/user-guide/installation.md)
 
 ## Good to know
 
