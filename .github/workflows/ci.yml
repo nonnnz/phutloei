@@ -62,9 +62,7 @@ jobs:
           uv export --frozen --no-dev --no-emit-project --project engines/ai-worker -o requirements.txt
           uvx pip-audit --disable-pip --require-hashes -r requirements.txt
       - name: Rust advisories
-        run: |
-          cargo install cargo-audit --locked
-          cargo audit --file apps/desktop/src-tauri/Cargo.lock
+        run: bash scripts/audit_rust.sh
 
   rust:
     strategy:

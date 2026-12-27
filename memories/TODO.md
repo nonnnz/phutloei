@@ -9,6 +9,7 @@ First:
 
 Then:
 
+- [ ] Remove the zbus exception in `scripts/audit_rust.sh` when Tauri and keyring move to zbus 6.9 or later
 - [ ] Better technical terms: evaluate hotword boosting or a small correction step
 - [ ] Vocabulary per app
 - [ ] Typhoon as a true streaming model. PyThaiASR runs it per phrase today
