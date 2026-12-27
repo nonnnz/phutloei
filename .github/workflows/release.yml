@@ -29,7 +29,7 @@ jobs:
       - name: The tag must match the app version
         shell: bash
         run: |
-          version=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")
+          version=$(python3 scripts/version.py)
           [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME, app v$version"; exit 1; }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -94,8 +94,9 @@ jobs:
         run: |
           python3 scripts/collect_release.py --latest release "$GITHUB_REF_NAME"
           cd release && sha256sum -- * > SHA256SUMS.txt
-      - name: Draft release
+      - name: Publish
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           pre=(); case "$GITHUB_REF_NAME" in *-*) pre=(--prerelease);; esac
-          gh release create "$GITHUB_REF_NAME" release/* --draft --generate-notes "${pre[@]}"
+          python3 scripts/version.py --notes > notes.md
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Phutloei ${GITHUB_REF_NAME#v}" --notes-file notes.md "${pre[@]}"

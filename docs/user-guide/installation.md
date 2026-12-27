@@ -2,8 +2,20 @@
 
 You need no Python, Docker or developer tools. You need 500 MB of disk space plus the model you choose.
 
-Downloads are on the [releases page](https://github.com/nonnnz/phutloei/releases). If it is empty, no version
-has been released yet and you can [build from source](../development/setup.md).
+The quickest way is one command, which checks the download before it installs. Run it again to update.
+
+```powershell
+irm https://raw.githubusercontent.com/nonnnz/phutloei/main/install.ps1 | iex
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nonnnz/phutloei/main/install.sh | bash
+```
+
+The first is for PowerShell on Windows, the second for Terminal on a Mac. The rest of this page is for installing
+by hand.
+
+Downloads are on the [releases page](https://github.com/nonnnz/phutloei/releases).
 
 | Computer | File |
 | --- | --- |

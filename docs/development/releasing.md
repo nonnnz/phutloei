@@ -1,10 +1,24 @@
 # Releasing
 
-1. Update `CHANGELOG.md` and the version in `tauri.conf.json`, `Cargo.toml` and both `package.json` files.
-2. Merge to `main`, then push a tag such as `v0.1.0`.
-3. The release workflow builds the three installers and creates a **draft** release with checksums, an SBOM
-   and build provenance.
-4. Install each file on a real computer and dictate with it. Then publish the draft.
+One version number is shared by the app, the worker and the installers. It follows
+[semantic versioning](https://semver.org): a fix raises the last number, a feature the middle one.
+
+1. Describe the changes under **Unreleased** in `CHANGELOG.md`.
+2. Set the version. This updates every file and dates the changelog section.
+
+   ```bash
+   pnpm version:set 0.2.0
+   ```
+
+3. Merge that through a pull request, then tag `main`:
+
+   ```bash
+   git tag v0.2.0 && git push origin v0.2.0
+   ```
+
+The release workflow checks that the tag matches, builds and smoke tests the three installers, and publishes them
+with notes from the changelog, checksums, an SBOM and build provenance. If any build fails, nothing is published.
+A version such as `0.2.0-beta.1` becomes a pre-release, and the download links stay on the last full release.
 
 ## Signing
 

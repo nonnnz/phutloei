@@ -10,6 +10,7 @@
 - **Other apps.** Typing was tested only in a native macOS text field. Browsers, Electron apps, Office and
   terminals are untested.
 - **Wheel by hand.** Hovering, clicking, screen edges and several monitors have unit tests for the geometry only.
+- **Mouse buttons on Windows.** CI presses them through Windows and checks the hook. No real mouse was used.
 - **Updater and release workflow.** Neither has ever run.
 
 ## Recognition

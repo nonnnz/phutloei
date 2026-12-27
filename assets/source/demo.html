@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- README demo. An illustration built from the app's colours and shapes; seek(ms) draws one moment.
+     Rendered by assets/scripts/render.swift. -->
+<html lang="th">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Plex; font-weight: 400; src: url(../../apps/desktop/node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-thai-400-normal.woff2); unicode-range: U+0E00-0E7F; }
+@font-face { font-family: Plex; font-weight: 400; src: url(../../apps/desktop/node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-400-normal.woff2); }
+@font-face { font-family: Plex; font-weight: 500; src: url(../../apps/desktop/node_modules/@fontsource/ibm-plex-sans-thai/files/ibm-plex-sans-thai-latin-500-normal.woff2); }
+:root { --desk:#e9ebe4; --surface:#f7f6f2; --raised:#fff; --ink:#17211e; --muted:#5d6864; --line:#dcdcd4; --accent:#3f7d6e; --danger:#c23d24; --shadow:0 1px 2px rgb(0 0 0/.08),0 8px 24px rgb(0 0 0/.14); }
+:root.dark { --desk:#0f1413; --surface:#161b1a; --raised:#1f2625; --ink:#ecefec; --muted:#9aa6a2; --line:#323b39; --danger:#ef6a50; --shadow:0 1px 2px rgb(0 0 0/.4),0 8px 24px rgb(0 0 0/.4); }
+* { box-sizing: border-box; }
+body { margin:0; width:920px; height:430px; position:relative; overflow:hidden; background:var(--desk); color:var(--ink); font:15px/1.5 Plex,sans-serif; }
+#note { position:absolute; left:110px; top:36px; width:700px; height:264px; background:var(--raised); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); }
+#head { height:38px; border-bottom:1px solid var(--line); padding:0 16px; line-height:38px; color:var(--muted); font-size:13px; }
+#text { padding:20px 24px; font-size:21px; line-height:1.75; }
+#caret { display:inline-block; width:2px; height:25px; margin-left:1px; background:var(--accent); vertical-align:-6px; }
+#bar { position:absolute; left:50%; bottom:34px; display:flex; align-items:center; gap:12px; padding:8px 15px; background:var(--raised); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); white-space:nowrap; font-size:16px; }
+#dot { width:8px; height:8px; border-radius:50%; background:var(--danger); }
+#keys { position:absolute; left:50%; bottom:36px; transform:translateX(-50%); display:flex; gap:7px; }
+kbd { font:500 14px Plex; padding:6px 13px; border:1px solid var(--line); border-bottom-width:3px; border-radius:6px; background:var(--raised); }
+.down kbd { background:var(--accent); border-color:var(--accent); color:#fff; }
+#wheel { position:absolute; left:560px; top:196px; width:208px; height:208px; filter:drop-shadow(0 4px 8px rgb(0 0 0/.22)); }
+#wheel text { font:11.5px Plex; text-anchor:middle; fill:var(--ink); }
+</style>
+<div id="note"><div id="head">Notes</div><div id="text"><span id="typed"></span><span id="caret"></span></div></div>
+<div id="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div>
+<div id="bar"><span id="dot"></span><svg id="wave" width="26" height="18" fill="currentColor"></svg><span id="live"></span></div>
+<svg id="wheel" viewBox="-104 -104 208 208"></svg>
+<script>
+const $ = (id) => document.getElementById(id);
+if (location.hash === "#dark") document.documentElement.classList.add("dark");
+const PHRASES = [
+  { from: 1500, to: 3300, typed: 4000, words: ["พรุ่งนี้", "มีประชุม", "ตอน", "บ่ายสอง", " ช่วย", "เตรียม", " slide", " ให้หน่อย"] },
+  { from: 4700, to: 6100, typed: 6800, words: ["แล้ว", "ส่ง", " link", " ให้ทีม", "ใน", " email", " ด้วย"] },
+];
+const END = 10600;
+const ease = (x) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+const arc = (i) => {
+  const p = (r, s) => { const a = i * Math.PI / 2 + s * (Math.PI / 4 - 1.5 / r); return `${Math.sin(a) * r} ${-Math.cos(a) * r}`; };
+  return `M${p(98,-1)}A98 98 0 0 1 ${p(98,1)}L${p(35,1)}A35 35 0 0 0 ${p(35,-1)}Z`;
+};
+const show = (id, visible) => { $(id).style.visibility = visible ? "visible" : "hidden"; };
+function seek(t) {
+  $("typed").textContent = PHRASES.filter((p) => t >= p.typed).map((p) => p.words.join("")).join(" ");
+  $("caret").style.opacity = t % 1000 < 550 ? 1 : 0;
+  const keys = t < 1150 || (t >= 7300 && t < 7900);
+  show("keys", keys);
+  $("keys").className = (t > 650 && t < 1150) || (t > 7500 && t < 7900) ? "down" : "";
+  const bar = t >= 1150 && t < 7300;
+  show("bar", bar);
+  const rise = ease((t - 1150) / 200);
+  $("bar").style.opacity = rise; $("bar").style.transform = `translate(-50%, ${(1 - rise) * 6}px)`;
+  const now = PHRASES.find((p) => t >= p.from && t < p.typed);
+  const count = now ? Math.ceil(((t - now.from) / (now.to - now.from)) * now.words.length) : 0;
+  $("live").textContent = now ? now.words.slice(0, Math.max(1, count)).join("") : "Listening";
+  $("live").style.color = now ? "" : "var(--muted)";
+  const loud = now && t < now.to;
+  $("wave").innerHTML = [0, 1, 2, 3, 4].map((i) => {
+    const h = 3 + (loud ? Math.abs(Math.sin(t / 130 + i * 1.7)) * 13 : 0);
+    return `<rect x="${i * 5 + 1}" y="${9 - h / 2}" width="3" height="${h}" rx="1.5"/>`;
+  }).join("");
+  const open = t >= 8000 && t < 10200;
+  show("wheel", open);
+  const grow = ease((t - 8000) / 160);
+  $("wheel").style.opacity = grow; $("wheel").style.transform = `scale(${0.88 + 0.12 * grow})`;
+  const picked = t > 9000 ? 1 : -1;
+  $("wheel").innerHTML = ["Copy", "To English", "Google", "Edit"].map((label, i) => {
+    const x = Math.sin(i * Math.PI / 2) * 67, y = -Math.cos(i * Math.PI / 2) * 67 + 4;
+    const on = i === picked;
+    return `<path d="${arc(i)}" fill="var(--${on ? "accent" : "raised"})" stroke="var(--line)"/><text x="${x}" y="${y}" style="${on ? "fill:#fff" : ""}">${label}</text>`;
+  }).join("") + `<circle r="31" fill="var(--raised)" stroke="var(--line)"/><path d="M-4 -4L4 4M4 -4L-4 4" stroke="var(--muted)" stroke-width="1.5" stroke-linecap="round"/>`;
+}
+seek(0);
+</script>
+</html>

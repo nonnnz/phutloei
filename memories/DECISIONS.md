@@ -10,6 +10,9 @@
 
 Smaller choices:
 
+- Mouse buttons use a system hook, installed only while one is assigned. Web views do not report every button, so
+  recording uses the hook too.
+- `scripts/version.py` is the only way to change the version. CI fails if the files disagree.
 - Python 3.12, because all model libraries have wheels for it on every platform.
 - Intel Macs use the last ONNX Runtime and SentencePiece releases that still have x86_64 wheels.
 - PyTorch is excluded. `silero-vad` is installed only for its ONNX weights.
