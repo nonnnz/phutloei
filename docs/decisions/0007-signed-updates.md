@@ -12,4 +12,4 @@ The updater is compiled in, but works only in builds that contain a public key. 
 
 ## Consequences
 
-Until the maintainer creates a key, the app says that it cannot update itself.
+The key was created for 0.1.1. A build without it, such as 0.1.0 or a local build, says that it cannot update itself.

@@ -10,6 +10,7 @@
 
 Smaller choices:
 
+- Update signing started with 0.1.1. 0.1.0 has no key built in and must be replaced by hand.
 - Mouse buttons use a system hook, installed only while one is assigned. Web views do not report every button, so
   recording uses the hook too.
 - `scripts/version.py` is the only way to change the version. CI fails if the files disagree.

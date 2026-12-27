@@ -11,7 +11,7 @@
   terminals are untested.
 - **Wheel by hand.** Hovering, clicking, screen edges and several monitors have unit tests for the geometry only.
 - **Mouse buttons on Windows.** CI presses them through Windows and checks the hook. No real mouse was used.
-- **Updater and release workflow.** Neither has ever run.
+- **An update from inside the app.** Signatures are checked, but no installed copy has updated itself yet.
 
 ## Recognition
 

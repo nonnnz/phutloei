@@ -27,11 +27,12 @@ and prints a warning. Restrict that environment to version tags. Pull requests c
 
 | Purpose | Names | Where it comes from |
 | --- | --- | --- |
-| Updates | secrets `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; variable `PHUTLOEI_UPDATER_PUBKEY` | `pnpm --filter desktop tauri signer generate` |
+| Updates | secrets `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`; the public half is in `tauri.updater.json` | `pnpm --filter desktop tauri signer generate` |
 | macOS signing | secrets `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` | Apple Developer Program, Developer ID Application certificate |
 | macOS notarization | secrets `APPLE_ID`, `APPLE_PASSWORD` (app-specific), `APPLE_TEAM_ID` | the same account |
 
-Keep an offline copy of the update key. If it is lost, installed copies cannot be updated.
+The update key exists since 0.1.1. The maintainer keeps the private half outside the repository. If it is lost,
+installed copies can no longer update themselves. If it leaks, someone else can publish updates they accept.
 
 Windows signing is not wired up. It needs a code-signing certificate or Azure Trusted Signing, and a
 `signCommand` in `tauri.conf.json`.

@@ -21,8 +21,6 @@ jobs:
       contents: read
       id-token: write
       attestations: write
-    env:
-      PHUTLOEI_UPDATER_PUBKEY: ${{ vars.PHUTLOEI_UPDATER_PUBKEY }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -57,7 +55,9 @@ jobs:
           for name in ${!APPLE_@} ${!TAURI_SIGNING_@}; do [ -n "${!name}" ] || unset "$name"; done
           args=(--bundles ${{ runner.os == 'Windows' && 'nsis' || 'app,dmg' }})
           if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
-            args+=(--config '{"bundle":{"createUpdaterArtifacts":true}}')
+            args+=(--config src-tauri/tauri.updater.json)
+            PHUTLOEI_UPDATER_PUBKEY=$(node -p "require('./apps/desktop/src-tauri/tauri.updater.json').plugins.updater.pubkey")
+            export PHUTLOEI_UPDATER_PUBKEY
           else
             echo "::warning::No updater key: this release cannot be installed by the updater"
           fi

@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{Child, ChildStdin, Command, Stdio};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use serde::Deserialize;
@@ -90,6 +90,8 @@ pub struct Worker {
     pending: Arc<Mutex<HashMap<u64, Callback>>>,
     next_id: AtomicU64,
     generation: AtomicU64,
+    /// Set when the app is leaving, so that nothing starts the process again.
+    closed: AtomicBool,
     events: Arc<dyn Fn(Event) + Send + Sync>,
 }
 
@@ -105,12 +107,16 @@ impl Worker {
             pending: Arc::default(),
             next_id: AtomicU64::new(1),
             generation: AtomicU64::new(0),
+            closed: AtomicBool::new(false),
             events: Arc::new(events),
         }
     }
 
     pub fn start(&self) -> Result<(), String> {
         let mut running = lock(&self.running);
+        if self.closed.load(Ordering::SeqCst) {
+            return Err("Phutloei is closing".into());
+        }
         if running.is_some() {
             return Ok(());
         }
@@ -154,7 +160,9 @@ impl Worker {
         }
     }
 
+    /// Ends the process for good. An update replaces its files, so it must not come back.
     pub fn shutdown(&self) {
+        self.closed.store(true, Ordering::SeqCst);
         if let Some(mut old) = lock(&self.running).take() {
             // Closing the pipe asks the worker to exit; kill covers a worker that is stuck.
             drop(old.stdin.take());
@@ -250,6 +258,15 @@ mod tests {
         for section in ["endpoint", "text"] {
             assert_eq!(keys(&ours[section]), keys(&theirs[section]));
         }
+    }
+
+    #[test]
+    fn stays_closed_after_shutdown() {
+        let launch =
+            Launch { program: "/bin/cat".into(), args: vec![], models: "m".into(), catalog: "c".into() };
+        let worker = Worker::new(launch, |_| {});
+        worker.shutdown();
+        assert_eq!(worker.call(json!({"type": "load"})), Err("Phutloei is closing".into()));
     }
 
     #[test]
