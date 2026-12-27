@@ -6,5 +6,6 @@
     "dev": "pnpm --filter desktop tauri dev",
     "assets": "pnpm --filter desktop assets",
     "check": "pnpm --filter desktop check"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

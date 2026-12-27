@@ -44,6 +44,7 @@ def main():
 
     result = {"scenario": args.scenario}
     clipboard = subprocess.run(["pbpaste"], capture_output=True).stdout
+    subprocess.run(["pbcopy"], input=b"sentinel")
     try:
         time.sleep(4)
         say("focus secret" if args.scenario == "secret" else "focus a")
@@ -73,7 +74,8 @@ def main():
                 crashed = True
                 subprocess.run(["pkill", "-9", "-P", str(app.pid)], check=False)
             time.sleep(0.05)
-        control("--cancel" if args.scenario == "cancel" else "--toggle")
+        if args.scenario != "crash":
+            control("--cancel" if args.scenario == "cancel" else "--toggle")
         time.sleep(1.2)
         result["still_active_at_menu"] = state()["active"]
         time.sleep(4)
@@ -83,8 +85,6 @@ def main():
         app.terminate()
         app.wait(10)
         result["clipboard_after"] = subprocess.run(["pbpaste"], capture_output=True, text=True).stdout
-        if result["clipboard_after"].encode() == clipboard:
-            result["clipboard_after"] = "unchanged"
         subprocess.run(["pbcopy"], input=clipboard)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
