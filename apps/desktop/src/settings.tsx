@@ -9,7 +9,7 @@ import {
 import { translator, type T } from "./i18n";
 import { ACTIONS } from "./menu";
 import { mount } from "./mount";
-import { display, fromEvent } from "./shortcut";
+import { display, fromEvent, held } from "./shortcut";
 import { Button, Group, Input, Row, Select, Slider, Toggle } from "./ui";
 
 const SECTIONS = [
@@ -48,26 +48,37 @@ export function ShortcutField({ id, value, platform, t, onChange }: {
   onChange: (v: string) => void;
 }) {
   const [recording, setRecording] = useState(false);
+  const [keys, setKeys] = useState("");
+  // Active shortcuts are paused meanwhile, or pressing one would run it instead of recording it.
+  const record = async (on: boolean) => {
+    setRecording(on);
+    setKeys("");
+    await call("record_shortcut", { on }).catch(() => undefined);
+  };
+  // Side buttons come from the system hook, because web views do not report all of them.
+  useEvent<string>("mouse_shortcut", (shortcut) => {
+    if (recording) void record(false).then(() => onChange(shortcut));
+  });
   return (
     <>
       <button
         id={id}
         type="button"
         className={`h-8 min-w-36 rounded-md border bg-raised px-3 ${recording ? "border-accent" : "border-line"}`}
-        onClick={() => setRecording(true)}
-        onBlur={() => setRecording(false)}
+        onClick={() => void record(true)}
+        onBlur={() => recording && void record(false)}
+        onKeyUp={(e) => recording && setKeys(held(e.nativeEvent))}
         onKeyDown={(e) => {
           if (!recording) return;
           if (e.key === "Tab" && !e.ctrlKey && !e.altKey && !e.metaKey) return;
           e.preventDefault();
-          if (e.key === "Escape" && !e.ctrlKey && !e.altKey && !e.metaKey) return setRecording(false);
+          if (e.key === "Escape" && !e.ctrlKey && !e.altKey && !e.metaKey) return void record(false);
           const shortcut = fromEvent(e.nativeEvent);
-          if (!shortcut) return;
-          setRecording(false);
-          onChange(shortcut);
+          if (!shortcut) return setKeys(held(e.nativeEvent));
+          void record(false).then(() => onChange(shortcut));
         }}
       >
-        {recording ? t("Press keys") : display(value, platform) || <span className="text-muted">{t("Not set")}</span>}
+        {recording ? (keys ? `${display(keys, platform)} …` : t("Press keys")) : display(value, platform) || <span className="text-muted">{t("Not set")}</span>}
       </button>
       <Button variant="quiet" className="px-1" disabled={!value} onClick={() => onChange("")}>
         {t("Clear")}
@@ -314,7 +325,7 @@ function Shortcuts({ settings, patch, t, system }: Props) {
         ))}
       </Group>
       <p className="mb-4 max-w-prose text-muted">
-        {t("Mouse software can bind a side button to a shortcut, or run Phutloei with --toggle.")}
+        {t("Click a box, then press keys or a side button on your mouse. A side button you use here no longer goes back or forward.")}
       </p>
       <Button
         onClick={() =>

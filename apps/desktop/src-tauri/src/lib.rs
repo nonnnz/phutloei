@@ -3,6 +3,7 @@ mod commands;
 mod controller;
 mod geometry;
 mod history;
+mod mouse;
 mod native;
 mod resample;
 mod session;
@@ -120,6 +121,7 @@ pub fn run() {
             commands::get_settings,
             commands::set_settings,
             commands::shortcut_errors,
+            commands::record_shortcut,
             commands::export_settings,
             commands::import_settings,
             commands::reset_settings,
@@ -152,6 +154,9 @@ pub fn run() {
             RunEvent::ExitRequested { api, code: None, .. } => api.prevent_exit(),
             RunEvent::WindowEvent { label, event: WindowEvent::Destroyed, .. } if label == "settings" => {
                 std::thread::spawn(commands::stop_monitor);
+                // The window may have closed while a shortcut was being recorded.
+                let settings = app.state::<state::AppState>().settings();
+                shortcuts::register(app, &settings.shortcuts);
             }
             RunEvent::Exit => app.state::<state::AppState>().worker.shutdown(),
             _ => {}

@@ -6,11 +6,19 @@ use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
 #[cfg(target_os = "macos")]
+#[path = "macos_mouse.rs"]
+mod mouse;
+#[cfg(windows)]
+#[path = "windows_mouse.rs"]
+mod mouse;
+#[cfg(target_os = "macos")]
 #[path = "macos.rs"]
 mod platform;
 #[cfg(windows)]
 #[path = "windows.rs"]
 mod platform;
+
+pub use mouse::MouseHook;
 
 #[cfg(windows)]
 pub use platform::show_without_activating;

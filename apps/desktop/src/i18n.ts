@@ -30,8 +30,9 @@ const TH: Record<string, string> = {
   "Push to talk": "กดค้างเพื่อพูด", "Finish the current phrase": "จบวลีปัจจุบัน", "Cancel dictation": "ยกเลิกการพูด",
   "Copy last transcript": "คัดลอกข้อความล่าสุด", "Insert last transcript": "ใส่ข้อความล่าสุด", "Translate last transcript": "แปลข้อความล่าสุด",
   "Show or hide the bar": "แสดงหรือซ่อนแถบ", "Reset shortcuts": "คืนค่าคีย์ลัด", "Press keys": "กดปุ่ม", "Not set": "ไม่ได้ตั้ง", Clear: "ล้าง",
-  "Mouse software can bind a side button to a shortcut, or run Phutloei with --toggle.":
-    "ซอฟต์แวร์เมาส์สามารถผูกปุ่มข้างกับคีย์ลัด หรือเรียกพูดเลยด้วย --toggle",
+  "Click a box, then press keys or a side button on your mouse. A side button you use here no longer goes back or forward.":
+    "คลิกช่อง แล้วกดปุ่มบนแป้นพิมพ์หรือปุ่มข้างของเมาส์ ปุ่มข้างที่ใช้ที่นี่จะไม่ย้อนกลับหรือไปข้างหน้าอีก",
+  "Allow Accessibility in Setup to use mouse buttons": "อนุญาตการช่วยการเข้าถึงในหน้าเริ่มต้นก่อนใช้ปุ่มเมาส์",
   "This is not a valid shortcut": "คีย์ลัดไม่ถูกต้อง", "Add Control, Alt, Shift or Command": "ต้องมี Control, Alt, Shift หรือ Command",
   "Another app is using this shortcut": "แอปอื่นใช้คีย์ลัดนี้อยู่",
   Input: "อุปกรณ์รับเสียง", "System default": "ค่าเริ่มต้นของระบบ", "Input level": "ระดับเสียง",

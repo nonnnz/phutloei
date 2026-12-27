@@ -11,6 +11,8 @@ Only the latest release receives fixes.
 - **Transcripts.** Held in memory. History is off by default. When on, it is an unencrypted SQLite file.
   Logs do not contain transcripts.
 - **Keyboard.** Only registered shortcuts are observed. There is no keyboard hook.
+- **Mouse.** Only if you assign a mouse button, a system hook watches the wheel and side buttons. It ignores
+  movement and the left and right buttons, and records nothing.
 - **Typing.** The target control is checked before each phrase. Password fields are refused when the system
   or the app reports them as such. An app that hides this from accessibility APIs cannot be detected.
 - **Worker.** Reachable only through pipes held by the app. There is no port.

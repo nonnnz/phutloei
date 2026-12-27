@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { applyAppearance, readableOn, type Settings } from "./api";
 import { translator } from "./i18n";
@@ -6,6 +6,14 @@ import { INNER_RATIO, Linear, Radial, slicePath } from "./menu";
 import { Bar } from "./overlay";
 import { ShortcutField } from "./settings";
 import { display, fromEvent } from "./shortcut";
+
+const listeners = new Map<string, (event: { payload: unknown }) => void>();
+vi.mock("@tauri-apps/api/event", () => ({
+  listen: (name: string, handler: (event: { payload: unknown }) => void) => {
+    listeners.set(name, handler);
+    return Promise.resolve(() => undefined);
+  },
+}));
 
 afterEach(cleanup);
 const t = translator("en");
@@ -70,8 +78,10 @@ describe("shortcuts", () => {
   it("displays per platform", () => {
     expect(display("Control+Alt+Space", "macos")).toBe("⌃ ⌥ Space");
     expect(display("Control+Alt+Space", "windows")).toBe("Ctrl + Alt + Space");
+    expect(display("Control+Mouse4", "windows")).toBe("Ctrl + Mouse back");
+    expect(display("Mouse7", "macos")).toBe("Mouse 7");
   });
-  it("records and cancels", () => {
+  it("records and cancels", async () => {
     const onChange = vi.fn();
     render(<ShortcutField id="x" value="F9" platform="macos" t={t} onChange={onChange} />);
     const button = screen.getByText("F9");
@@ -79,8 +89,20 @@ describe("shortcuts", () => {
     fireEvent.keyDown(button, { key: "Escape", code: "Escape" });
     expect(onChange).not.toHaveBeenCalled();
     fireEvent.click(button);
-    fireEvent.keyDown(button, { key: "k", code: "KeyK", metaKey: true });
-    expect(onChange).toHaveBeenCalledWith("Super+K");
+    fireEvent.keyDown(button, { key: "Control", code: "ControlLeft", ctrlKey: true });
+    expect(button.textContent).toBe("⌃ …");
+    fireEvent.keyDown(button, { key: "d", code: "KeyD", ctrlKey: true });
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith("Control+D"));
+  });
+  it("records a mouse button only while recording", async () => {
+    const onChange = vi.fn();
+    render(<ShortcutField id="x" value="F9" platform="windows" t={t} onChange={onChange} />);
+    const press = () => act(() => listeners.get("mouse_shortcut")?.({ payload: "Mouse4" }));
+    press();
+    fireEvent.click(screen.getByText("F9"));
+    press();
+    await waitFor(() => expect(onChange).toHaveBeenCalledWith("Mouse4"));
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 });
 

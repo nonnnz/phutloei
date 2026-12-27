@@ -3,7 +3,8 @@
 
 Speech comes from a file (debug builds only); keystrokes go to TextTarget. The test refuses to
 start dictation unless TextTarget is the frontmost app, so it cannot type anywhere else.
-Usage: run.py APP TARGET SPEECH.pcm WORKDIR [--scenario basic|focus|secret|cancel|crash]
+Usage: run.py APP TARGET SPEECH.pcm WORKDIR [--scenario basic|focus|secret|cancel|crash|mouse]
+`mouse` needs "dictate": "Mouse4" in the settings, and starts and stops with the back button.
 """
 
 import argparse
@@ -53,7 +54,8 @@ def main():
         if not (now["active"] and now["key"]):
             sys.exit("TextTarget is not frontmost; refusing to type")
         begin = time.time()
-        control("--toggle")
+        say("back") if args.scenario == "mouse" else control("--toggle")
+        time.sleep(0.2)
         result["still_active_after_start"] = state()["active"]
         timeline, seen = [], ""
         moved = crashed = False
@@ -74,7 +76,9 @@ def main():
                 crashed = True
                 subprocess.run(["pkill", "-9", "-P", str(app.pid)], check=False)
             time.sleep(0.05)
-        if args.scenario != "crash":
+        if args.scenario == "mouse":
+            say("back")
+        elif args.scenario != "crash":
             control("--cancel" if args.scenario == "cancel" else "--toggle")
         time.sleep(1.2)
         result["still_active_at_menu"] = state()["active"]

@@ -12,7 +12,16 @@ On a Mac, Alt is the Option key. Change these in **Settings, Shortcuts**, where 
 hold-to-talk and add shortcuts for copying, inserting or translating the last transcript. If another app
 already uses a combination, Settings says so next to it.
 
-To use a mouse side button, bind it to a shortcut in your mouse software, or have it run `phutloei --toggle`.
+### Mouse buttons
+
+Click a shortcut in Settings and press the back, forward or wheel button instead of a key. You can hold Ctrl, Alt
+or Shift with it. While a button is assigned, it does nothing in other apps. Clear the shortcut to get it back.
+The left and right buttons cannot be used.
+
+- On a Mac this needs the Accessibility permission.
+- On Windows it does not work while a program that runs as administrator is in front.
+- If nothing happens when you press the button, mouse software such as Logi Options+ may have changed it. Set it
+  back to its normal function there, or let that software press a Phutloei shortcut or run `phutloei --toggle`.
 
 ## While you dictate
 

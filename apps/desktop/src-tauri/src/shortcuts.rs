@@ -6,6 +6,7 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutState};
 
 use crate::controller::Msg;
+use crate::mouse::{self, Combo};
 use crate::settings::Shortcuts;
 use crate::state::{lock, AppState};
 
@@ -25,13 +26,19 @@ pub const NAMES: [&str; 9] = [
 pub fn validate(shortcuts: &Shortcuts) -> BTreeMap<String, String> {
     let (mut errors, mut seen) = (BTreeMap::new(), HashMap::new());
     for (name, keys) in shortcuts.all().into_iter().filter(|(_, k)| !k.is_empty()) {
+        if let Ok(combo) = keys.parse::<Combo>() {
+            if let Some(other) = seen.insert(combo.to_string(), name) {
+                errors.insert(name.into(), format!("Already used for {}", other.replace('_', " ")));
+            }
+            continue;
+        }
         match keys.parse::<Shortcut>() {
             Err(_) => drop(errors.insert(name.into(), "This is not a valid shortcut".into())),
             Ok(s) if s.mods.is_empty() && !is_function_key(keys) => {
                 errors.insert(name.into(), "Add Control, Alt, Shift or Command".into());
             }
             Ok(s) => {
-                if let Some(other) = seen.insert(s.id(), name) {
+                if let Some(other) = seen.insert(s.id().to_string(), name) {
                     errors.insert(name.into(), format!("Already used for {}", other.replace('_', " ")));
                 }
             }
@@ -44,12 +51,23 @@ fn is_function_key(keys: &str) -> bool {
     keys.strip_prefix('F').is_some_and(|n| n.parse::<u8>().is_ok())
 }
 
+pub fn pause(app: &AppHandle) {
+    let _ = app.global_shortcut().unregister_all();
+    // Without permission only the keyboard can be recorded.
+    let _ = mouse::assign(app, vec![], true);
+}
+
 pub fn register(app: &AppHandle, shortcuts: &Shortcuts) {
     let manager = app.global_shortcut();
     let _ = manager.unregister_all();
     let mut errors = validate(shortcuts);
+    let mut buttons = Vec::new();
     for (name, keys) in shortcuts.all() {
         if keys.is_empty() || errors.contains_key(name) {
+            continue;
+        }
+        if let Ok(combo) = keys.parse::<Combo>() {
+            buttons.push((combo, name));
             continue;
         }
         let result = manager.on_shortcut(keys, move |app, _, event| {
@@ -57,6 +75,12 @@ pub fn register(app: &AppHandle, shortcuts: &Shortcuts) {
         });
         if result.is_err() {
             errors.insert(name.into(), "Another app is using this shortcut".into());
+        }
+    }
+    let names: Vec<_> = buttons.iter().map(|(_, name)| *name).collect();
+    if mouse::assign(app, buttons, false).is_err() {
+        for name in names {
+            errors.insert(name.into(), "Allow Accessibility in Setup to use mouse buttons".into());
         }
     }
     *lock(&app.state::<AppState>().shortcut_errors) = errors;
@@ -108,10 +132,15 @@ mod tests {
             copy_last: "A".into(),
             paste_last: "Banana+Q".into(),
             open_settings: "F9".into(),
+            translate_last: "Mouse4".into(),
+            toggle_overlay: "Mouse4".into(),
             ..Default::default()
         };
         let errors = validate(&s);
-        assert_eq!(errors.keys().collect::<Vec<_>>(), ["commit", "copy_last", "paste_last"]);
+        assert_eq!(
+            errors.keys().collect::<Vec<_>>(),
+            ["commit", "copy_last", "paste_last", "toggle_overlay"]
+        );
         assert_eq!(errors["commit"], "Already used for dictate");
     }
 

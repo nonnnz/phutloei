@@ -58,6 +58,16 @@ pub fn shortcut_errors(state: State<'_, AppState>) -> BTreeMap<String, String> {
     lock(&state.shortcut_errors).clone()
 }
 
+/// Pauses all shortcuts while a new one is recorded in Settings.
+#[tauri::command(async)]
+pub fn record_shortcut(app: AppHandle, state: State<'_, AppState>, on: bool) {
+    if on {
+        shortcuts::pause(&app);
+    } else {
+        shortcuts::register(&app, &state.settings().shortcuts);
+    }
+}
+
 #[tauri::command(async)]
 pub fn export_settings(state: State<'_, AppState>, path: PathBuf) -> Result<()> {
     state.settings().save(&path).map_err(text)
