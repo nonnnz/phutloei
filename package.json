@@ -1,0 +1,10 @@
+{
+  "name": "phutloei-workspace",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "pnpm --filter desktop tauri dev",
+    "assets": "pnpm --filter desktop assets",
+    "check": "pnpm --filter desktop check"
+  }
+}

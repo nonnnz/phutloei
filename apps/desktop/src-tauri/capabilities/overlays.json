@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlays",
+  "description": "The dictation bar and action menu only listen for events",
+  "windows": ["overlay", "menu"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}
